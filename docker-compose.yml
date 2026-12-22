@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VERSION: compose
+    ports:
+      - "8080:8080"
+    restart: unless-stopped
+
+  uptime:
+    image: louislam/uptime-kuma:2
+    ports:
+      - "3001:3001"
+    volumes:
+      - uptime-data:/app/data
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  uptime-data:
